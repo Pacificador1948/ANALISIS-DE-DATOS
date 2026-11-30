@@ -210,3 +210,102 @@ print(
     ].head(10)
 )
 print(df.columns.tolist())
+
+#¿Qué producto debería tener mayor disponibilidad en inventario
+inventario = df.groupby("Producto")["Cantidad"].sum()
+
+print(inventario.sort_values(ascending=False))
+
+#¿Qué categoría debería recibir mayor inversión comercial?
+categorias = df.groupby(
+    "Categoria"
+)["Total_Venta"].sum()
+
+producto_top = inventario.idxmax()
+cantidad_top = inventario.max()
+
+print(
+    f"Producto con mayor demanda: {producto_top}"
+)
+print(
+    f"Cantidad vendida: {cantidad_top}"
+)
+
+print(
+    categorias.sort_values(
+        ascending=False
+    )
+)
+
+categoria_top = categorias.idxmax()
+
+print(
+    f"Mejor categoria: {categoria_top}"
+)
+
+#¿Qué vendedor presenta el mejor desempeño?
+vendedores = df.groupby(
+    "Vendedor"
+)["Total_Venta"].sum()
+
+print(
+    vendedores.sort_values(
+        ascending=False
+    )
+)
+
+vendedor_top = vendedores.idxmax()
+
+print(
+    f"Mejor vendedor: {vendedor_top}"
+)
+
+#¿Qué método de pago debería priorizar la empresa?
+metodos = df[
+    "Metodo_Pago"
+].value_counts()
+
+print(metodos)
+
+metodo_top = metodos.idxmax()
+
+print(
+    f"Metodo de pago mas utilizado: {metodo_top}"
+)
+
+df.groupby("Producto")["Total_Venta"].sum().sort_values().plot(
+    kind="barh",
+    figsize=(10,5),
+    title="Ingresos por Producto"
+)
+
+plt.show()
+
+#Ventas por categoría
+df.groupby("Categoria")["Total_Venta"].sum().plot(
+    kind="bar",
+    figsize=(8,5),
+    title="Ingresos por Categoria"
+)
+
+plt.show()
+
+#Ventas por vendedor
+df.groupby("Vendedor")["Total_Venta"].sum().plot(
+    kind="bar",
+    figsize=(8,5),
+    title="Ingresos por Vendedor"
+)
+
+plt.show()
+
+#Método de pago
+df["Metodo_Pago"].value_counts().plot(
+    kind="pie",
+    autopct="%1.1f%%",
+    figsize=(6,6)
+)
+
+plt.title("Metodos de Pago")
+plt.ylabel("")
+plt.show()
